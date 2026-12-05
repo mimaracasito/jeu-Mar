@@ -1,45 +1,45 @@
 const avatars = {
-  chat: { icon: '🐱', prey: '🐭', name: 'souris' },
-  lapin: { icon: '🐰', prey: '🌿', name: 'herbe' },
-  oiseau: { icon: '🐦', prey: '🪱', name: 'ver' }
+  chat: { icon: '🐱', prey: '🐭', name: 'souris', exit: 'M' },
+  lapin: { icon: '🐰', prey: '🌿', name: 'herbe', exit: 'H' },
+  oiseau: { icon: '🐦', prey: '🪱', name: 'ver', exit: 'V' }
 };
 
 const layouts = [
   [
     '111111111',
-    '100000201',
+    '1M0000H01',
     '101110101',
     '101000101',
     '101011101',
     '100010001',
     '111010111',
-    '103000002',
+    '3V0000001',
     '111111111'
   ],
   [
     '111111111111',
-    '100000100031',
+    '1M0000100031',
     '101110101111',
     '101000100001',
     '101011111101',
     '100010000101',
     '111010111101',
-    '100010000001',
+    '1H0010000001',
     '101111011101',
-    '102000000001',
+    '1V0000000001',
     '111111111111'
   ],
   [
     '111111111111111',
-    '100000100000021',
+    '1M000010000021',
     '101110101111101',
     '101010100000101',
     '101011111011101',
     '100000001010001',
     '111110101011111',
-    '100000101000001',
+    '1H0000101000001',
     '101111101111101',
-    '103000100000001',
+    '1V0000100000001',
     '111111111111111'
   ]
 ];
@@ -47,7 +47,7 @@ const layouts = [
 let selectedAvatar = null;
 let currentLevel = 1;
 let unlocked = Number(localStorage.getItem('labyrinthe-unlocked') || 1);
-let player = { row: 7, col: 1 };
+let player = { row: 1, col: 1 };
 
 const screens = [...document.querySelectorAll('.screen')];
 const board = document.getElementById('board');
@@ -60,7 +60,6 @@ function updateLevels() {
   document.querySelectorAll('.level-card').forEach(card => {
     const level = Number(card.dataset.level);
     card.classList.toggle('locked', level > unlocked);
-    card.queryContent = level <= unlocked;
     card.querySelector('span').textContent = level <= unlocked
       ? ['Débutant', 'Moyen', 'Expert'][level - 1]
       : '🔒 ' + ['Débutant', 'Moyen', 'Expert'][level - 1];
@@ -104,6 +103,13 @@ function findPlayer(layout) {
   return { row: 1, col: 1 };
 }
 
+function exitFor(tile) {
+  if (tile === 'M') return { icon: '🐭', name: 'souris' };
+  if (tile === 'H') return { icon: '🌿', name: 'herbe' };
+  if (tile === 'V') return { icon: '🪱', name: 'ver' };
+  return null;
+}
+
 function render() {
   const layout = layouts[currentLevel - 1];
   board.style.gridTemplateColumns = `repeat(${layout[0].length}, 1fr)`;
@@ -112,10 +118,15 @@ function render() {
     [...row].forEach((tile, c) => {
       const cell = document.createElement('div');
       cell.className = 'cell';
-      if (tile === '1') cell.classList.add('wall');
-      if (tile === '2') {
-        cell.classList.add('exit');
-        cell.textContent = '🐭';
+      if (tile === '1') {
+        cell.classList.add('wall');
+      } else {
+        const exit = exitFor(tile);
+        if (exit) {
+          cell.classList.add('exit');
+          cell.textContent = exit.icon;
+          cell.title = exit.name;
+        }
       }
       if (r === player.row && c === player.col) {
         cell.classList.add('player');
@@ -137,7 +148,8 @@ function move(direction) {
   if (!tile || tile === '1') return;
   player = { row: nr, col: nc };
   render();
-  if (tile === '2') finish(false);
+  const exit = exitFor(tile);
+  if (exit) finish(tile === avatars[selectedAvatar].exit);
 }
 
 function finish(success) {
@@ -182,9 +194,13 @@ document.querySelectorAll('[data-move]').forEach(button => {
 });
 
 document.addEventListener('keydown', event => {
-  const moves = { ArrowUp: 'up', z: 'up', Z: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', q: 'left', Q: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
+  const moves = {
+    ArrowUp: 'up', z: 'up', Z: 'up',
+    ArrowDown: 'down', s: 'down', S: 'down',
+    ArrowLeft: 'left', q: 'left', Q: 'left',
+    ArrowRight: 'right', d: 'right', D: 'right'
+  };
   if (moves[event.key]) {
-    event.preventEvent?.();
     event.preventDefault();
     move(moves[event.key]);
   }
