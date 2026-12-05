@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labyrinthe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="avatar-screen" class="screen active">
+      <h1>Labyrinthe</h1>
+      <p>Choisis ton avatar</p>
+      <div class="avatar-grid">
+        <button class="avatar-card" data-avatar="chat"><span>🐱</span><strong>Chat</strong><small>Cible : 🐭</small></button>
+        <button class="avatar-card" data-avatar="lapin"><span>🐰</span><strong>Lapin</strong><small>Cible : 🌿</small></button>
+        <button class="avatar-card" data-avatar="oiseau"><span>🐦</span><strong>Oiseau</strong><small>Cible : 🪱</small></button>
+      </div>
+    </section>
+
+    <section id="level-screen" class="screen">
+      <h1>Choisis un niveau</h1>
+      <div class="level-grid">
+        <button class="level-card" data-level="1"><strong>1</strong><span>Débutant</span></button>
+        <button class="level-card locked" data-level="2"><strong>2</strong><span>🔒 Moyen</span></button>
+        <button class="level-card locked" data-level="3"><strong>3</strong><span>🔒 Expert</span></button>
+      </div>
+      <button class="secondary" id="back-avatar">Retour</button>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <header class="game-header">
+        <button class="secondary" id="back-level">Menu</button>
+        <div><strong id="level-title">Niveau 1</strong><span id="objective"></span></div>
+        <div id="avatar-display"></div>
+      </header>
+      <div id="board" class="board" aria-label="Labyrinthe"></div>
+      <div class="controls" aria-label="Commandes">
+        <button data-move="up">▲</button>
+        <div>
+          <button data-move="left">◀</button>
+          <button data-move="down">▼</button>
+          <button data-move="right">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box">
+        <div id="modal-icon">🏆</div>
+        <h2 id="modal-title">Bravo !</h2>
+        <p id="modal-text"></p>
+        <button id="modal-action">Niveau suivant</button>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
