@@ -4,6 +4,8 @@ const avatars = {
   oiseau: { icon: '🐦', prey: '🪱', name: 'ver', exit: 'V' }
 };
 
+// Chaque niveau possède au moins deux routes. 3 marque l'arrivée du joueur.
+// M, H et V sont les trois issues, une seule issue est correcte selon l'avatar.
 const layouts = [
   [
     '111111111',
@@ -13,33 +15,33 @@ const layouts = [
     '101011101',
     '100010001',
     '111010111',
-    '3V0000001',
+    '1030000V1',
     '111111111'
   ],
   [
     '111111111111',
-    '1M0000100031',
+    '1M00001000H1',
     '101110101111',
     '101000100001',
     '101011111101',
     '100010000101',
     '111010111101',
-    '1H0010000001',
+    '100010000001',
     '101111011101',
-    '1V0000000001',
+    '1030000000V1',
     '111111111111'
   ],
   [
     '111111111111111',
-    '1M000010000021',
+    '1M0000100000H1',
     '101110101111101',
     '101010100000101',
     '101011111011101',
     '100000001010001',
     '111110101011111',
-    '1H0000101000001',
+    '100000101000001',
     '101111101111101',
-    '1V0000100000001',
+    '103000100000V1',
     '111111111111111'
   ]
 ];
@@ -141,13 +143,16 @@ function move(direction) {
   if (!document.getElementById('game-screen').classList.contains('active')) return;
   const delta = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] }[direction];
   if (!delta) return;
+
   const nr = player.row + delta[0];
   const nc = player.col + delta[1];
   const layout = layouts[currentLevel - 1];
   const tile = layout[nr]?.[nc];
   if (!tile || tile === '1') return;
+
   player = { row: nr, col: nc };
   render();
+
   const exit = exitFor(tile);
   if (exit) finish(tile === avatars[selectedAvatar].exit);
 }
