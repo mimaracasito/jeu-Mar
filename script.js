@@ -4,53 +4,146 @@ const avatars = {
   oiseau: { icon: '🐦', prey: '🪱', name: 'ver', exit: 'V' }
 };
 
-// Chaque niveau possède plusieurs routes. 3 marque l'arrivée du joueur.
-// M, H et V sont les trois issues, une seule issue est correcte selon l'avatar.
-const layouts = [
-  [
-    '111111111',
-    '1M0000H01',
-    '101110101',
-    '101000101',
-    '101011101',
-    '100010001',
-    '111010111',
-    '1030000V1',
-    '111111111'
+// Trois labyrinthes indépendants pour le niveau 3.
+// 3 marque la case de départ. M, H et V sont les trois issues.
+// Dans chaque variante, les trois issues sont connectées au départ.
+const layoutsByAvatar = {
+  chat: [
+    [
+      '111111111',
+      '1M0000H01',
+      '101110101',
+      '101000101',
+      '101011101',
+      '100010001',
+      '111010111',
+      '1030000V1',
+      '111111111'
+    ],
+    [
+      '111111111111',
+      '1M00001000H1',
+      '101110101111',
+      '101000100001',
+      '101011111101',
+      '100010000101',
+      '111010111101',
+      '100010000001',
+      '101111011101',
+      '1030000000V1',
+      '111111111111'
+    ],
+    [
+      '1111111111111111111',
+      '1M000000000000000H1',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1111111111111111101',
+      '10000000000000000V1',
+      '1011111111111111111',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111111',
+      '1000000000000000001',
+      '1011111111111111101',
+      '130000000000000001',
+      '1111111111111111111'
+    ]
   ],
-  [
-    '111111111111',
-    '1M00001000H1',
-    '101110101111',
-    '101000100001',
-    '101011111101',
-    '100010000101',
-    '111010111101',
-    '100010000001',
-    '101111011101',
-    '1030000000V1',
-    '111111111111'
+  lapin: [
+    [
+      '111111111',
+      '1H0000M01',
+      '101110101',
+      '101000101',
+      '101011101',
+      '100010001',
+      '111010111',
+      '1030000V1',
+      '111111111'
+    ],
+    [
+      '111111111111',
+      '1H00001000V1',
+      '101110101111',
+      '101000100001',
+      '101011111101',
+      '100010000101',
+      '111010111101',
+      '100010000001',
+      '101111011101',
+      '1030000000M1',
+      '111111111111'
+    ],
+    [
+      '1111111111111111111',
+      '1H111111111111111M1',
+      '100000000000000001',
+      '101111111111111101',
+      '100000000000000001',
+      '101111111111111101',
+      '100000000000000001',
+      '101111111111111111',
+      '100000000000000001',
+      '101111111111111101',
+      '100000000000000001',
+      '101111111111111101',
+      '100000000000000001',
+      '101111111111111101',
+      '10000000000000000V1',
+      '130000000000000001',
+      '1111111111111111111'
+    ]
   ],
-  [
-    '1'.repeat(19),
-    '1M' + '0'.repeat(15) + 'H1',
-    '1' + '1'.repeat(16) + '01',
-    '1' + '0'.repeat(17) + '1',
-    '10' + '1'.repeat(17),
-    '1' + '0'.repeat(17) + '1',
-    '1' + '1'.repeat(16) + '01',
-    '1' + '0'.repeat(16) + 'V1',
-    '10' + '1'.repeat(17),
-    '1' + '0'.repeat(17) + '1',
-    '1' + '1'.repeat(16) + '01',
-    '1' + '0'.repeat(17) + '1',
-    '10' + '1'.repeat(17),
-    '1' + '0'.repeat(17) + '1',
-    '1' + '1'.repeat(16) + '01',
-    '13' + '0'.repeat(16) + '1',
-    '1'.repeat(19)
+  oiseau: [
+    [
+      '111111111',
+      '1V0000H01',
+      '101110101',
+      '101000101',
+      '101011101',
+      '100010001',
+      '111010111',
+      '1030000M1',
+      '111111111'
+    ],
+    [
+      '111111111111',
+      '1V00001000M1',
+      '101110101111',
+      '101000100001',
+      '101011111101',
+      '100010000101',
+      '111010111101',
+      '100010000001',
+      '101111011101',
+      '1030000000H1',
+      '111111111111'
+    ],
+    [
+      '1111111111111111111',
+      '1V000000000000000M1',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '1011111111111111101',
+      '1000000000000000001',
+      '101111111111111111H1',
+      '130000000000000001',
+      '1111111111111111111'
+    ]
   ]
-];
+};
 
 let selectedAvatar = null;
 let currentLevel = 1;
@@ -72,6 +165,10 @@ function updateLevels() {
       ? ['Débutant', 'Moyen', 'Expert'][level - 1]
       : '🔒 ' + ['Débutant', 'Moyen', 'Expert'][level - 1];
   });
+}
+
+function layoutsForCurrentGame() {
+  return layoutsByAvatar[selectedAvatar] || layoutsByAvatar.chat;
 }
 
 document.querySelectorAll('.avatar-card').forEach(card => {
@@ -99,7 +196,7 @@ function startLevel() {
   document.getElementById('level-title').textContent = `Niveau ${currentLevel}`;
   document.getElementById('objective').textContent = `Trouve ${avatar.name} ${avatar.prey}`;
   document.getElementById('avatar-display').textContent = avatar.icon;
-  player = findPlayer(layouts[currentLevel - 1]);
+  player = findPlayer(layoutsForCurrentGame()[currentLevel - 1]);
   render();
 }
 
@@ -119,7 +216,7 @@ function exitFor(tile) {
 }
 
 function render() {
-  const layout = layouts[currentLevel - 1];
+  const layout = layoutsForCurrentGame()[currentLevel - 1];
   board.style.gridTemplateColumns = `repeat(${layout[0].length}, 1fr)`;
   board.innerHTML = '';
   layout.forEach((row, r) => {
@@ -152,7 +249,7 @@ function move(direction) {
 
   const nr = player.row + delta[0];
   const nc = player.col + delta[1];
-  const layout = layouts[currentLevel - 1];
+  const layout = layoutsForCurrentGame()[currentLevel - 1];
   const tile = layout[nr]?.[nc];
   if (!tile || tile === '1') return;
 
