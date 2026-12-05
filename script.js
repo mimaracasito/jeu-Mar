@@ -4,9 +4,8 @@ const avatars = {
   oiseau: { icon: '🐦', prey: '🪱', name: 'ver', exit: 'V' }
 };
 
-// Trois labyrinthes indépendants pour le niveau 3.
+// Trois labyrinthes indépendants par avatar.
 // 3 marque la case de départ. M, H et V sont les trois issues.
-// Dans chaque variante, les trois issues sont connectées au départ.
 const layoutsByAvatar = {
   chat: [
     [
@@ -34,23 +33,15 @@ const layoutsByAvatar = {
       '111111111111'
     ],
     [
-      '1111111111111111111',
-      '1M000000000000000H1',
-      '1011111111111111101',
-      '1000000000000000001',
-      '1011111111111111101',
-      '1000000000000000001',
-      '1111111111111111101',
-      '10000000000000000V1',
-      '1011111111111111111',
-      '1000000000000000001',
-      '1011111111111111101',
-      '1000000000000000001',
-      '1011111111111111111',
-      '1000000000000000001',
-      '1011111111111111101',
-      '130000000000000001',
-      '1111111111111111111'
+      '111111111',
+      '1M00000H1',
+      '101110101',
+      '100010001',
+      '111010111',
+      '100000001',
+      '101110101',
+      '1030000V1',
+      '111111111'
     ]
   ],
   lapin: [
