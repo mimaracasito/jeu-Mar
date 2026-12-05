@@ -4,7 +4,7 @@ const avatars = {
   oiseau: { icon: '🐦', prey: '🪱', name: 'ver', exit: 'V' }
 };
 
-// Chaque niveau possède au moins deux routes. 3 marque l'arrivée du joueur.
+// Chaque niveau possède plusieurs routes. 3 marque l'arrivée du joueur.
 // M, H et V sont les trois issues, une seule issue est correcte selon l'avatar.
 const layouts = [
   [
@@ -33,15 +33,15 @@ const layouts = [
   ],
   [
     '111111111111111',
-    '1M0000100000H1',
-    '101110101111101',
-    '101010100000101',
-    '101011111011101',
-    '100000001010001',
-    '111110101011111',
-    '100000101000001',
-    '101111101111101',
-    '103000100000V1',
+    '1M00000000000H1',
+    '100000000000001',
+    '101110111011101',
+    '100000000000001',
+    '101011101110101',
+    '100000000000001',
+    '101110111011101',
+    '100000000000001',
+    '1300000000000V1',
     '111111111111111'
   ]
 ];
