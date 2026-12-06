@@ -140,6 +140,7 @@ let selectedAvatar = null;
 let currentLevel = 1;
 let unlocked = Number(localStorage.getItem('labyrinthe-unlocked') || 1);
 let player = { row: 1, col: 1 };
+let canMove = true;
 
 const screens = [...document.querySelectorAll('.screen')];
 const board = document.getElementById('board');
@@ -182,6 +183,7 @@ document.getElementById('back-avatar').addEventListener('click', () => showScree
 document.getElementById('back-level').addEventListener('click', () => showScreen('level-screen'));
 
 function startLevel() {
+  canMove = true;
   showScreen('game-screen');
   const avatar = avatars[selectedAvatar];
   document.getElementById('level-title').textContent = `Niveau ${currentLevel}`;
@@ -233,25 +235,28 @@ function render() {
   });
 }
 
-function move(direction) {
-  if (!document.getElementById('game-screen').classList.contains('active')) return;
-  const delta = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] }[direction];
-  if (!delta) return;
+function move(direction, canMove) {
+  if (canMove) {
+    if (!document.getElementById('game-screen').classList.contains('active')) return;
+    const delta = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] }[direction];
+    if (!delta) return;
 
-  const nr = player.row + delta[0];
-  const nc = player.col + delta[1];
-  const layout = layoutsForCurrentGame()[currentLevel - 1];
-  const tile = layout[nr]?.[nc];
-  if (!tile || tile === '1') return;
+    const nr = player.row + delta[0];
+    const nc = player.col + delta[1];
+    const layout = layoutsForCurrentGame()[currentLevel - 1];
+    const tile = layout[nr]?.[nc];
+    if (!tile || tile === '1') return;
 
-  player = { row: nr, col: nc };
-  render();
+    player = { row: nr, col: nc };
+    render();
 
-  const exit = exitFor(tile);
-  if (exit) finish(tile === avatars[selectedAvatar].exit);
+    const exit = exitFor(tile);
+    if (exit) finish(tile === avatars[selectedAvatar].exit);
+  }
 }
 
 function finish(success) {
+  canMove = false;
   const modal = document.getElementById('modal');
   const avatar = avatars[selectedAvatar];
   modal.hidden = false;
@@ -289,7 +294,7 @@ function finish(success) {
 }
 
 document.querySelectorAll('[data-move]').forEach(button => {
-  button.addEventListener('click', () => move(button.dataset.move));
+  button.addEventListener('click', () => move(button.dataset.move, canMove));
 });
 
 document.addEventListener('keydown', event => {
@@ -301,7 +306,7 @@ document.addEventListener('keydown', event => {
   };
   if (moves[event.key]) {
     event.preventDefault();
-    move(moves[event.key]);
+    move(moves[event.key], canMove);
   }
 });
 
